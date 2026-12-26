@@ -1,0 +1,24 @@
+From 4497a9f084cd066c228a523da89f3cd7c1b67234 Mon Sep 17 00:00:00 2001
+From: Oleksii Khilkevych <oleksiy@noroutine.me>
+Date: Sat, 26 Dec 2026 05:40:04 +0000
+Subject: [PATCH] Use plain WPA2 without PMF on WPA2/WPA3 mixed networks
+
+Upstream-Status: Inappropriate [workaround for Edison BCM43340 Wi-Fi without working PMF]
+
+---
+
+diff --git a/gsupplicant/supplicant.c b/gsupplicant/supplicant.c
+index 1b92ec4..5d5a256 100644
+--- a/gsupplicant/supplicant.c
++++ b/gsupplicant/supplicant.c
+@@ -4962,8 +4962,8 @@ static void add_network_security(DBusMessageIter *dict, GSupplicantSSID *ssid)
+ 				 * WPA3-Personal transition mode: supports both
+ 				 * WPA2-Personal (PSK) and WPA3-Personal (SAE)
+ 				 */
+-				key_mgmt = "SAE WPA-PSK";
+-				ieee80211w = G_SUPPLICANT_MFP_OPTIONAL;
++				key_mgmt = "WPA-PSK";
++				ieee80211w = G_SUPPLICANT_MFP_NONE;
+ 			} else {
+ 				key_mgmt = "SAE";
+ 				ieee80211w = G_SUPPLICANT_MFP_REQUIRED;
