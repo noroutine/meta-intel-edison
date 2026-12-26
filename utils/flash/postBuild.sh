@@ -40,17 +40,17 @@ then
 fi
 
 # Copy boot partition (contains kernel and ramdisk)
-cp --reflink $build_dir/tmp/deploy/images/edison/edison-image-edison.rootfs.hddimg $build_dir/toFlash/edison-image-edison.hddimg
+cp --reflink=auto $build_dir/tmp/deploy/images/edison/edison-image-edison.rootfs.hddimg $build_dir/toFlash/edison-image-edison.hddimg
 
 # Copy u-boot
-cp --reflink  $build_dir/tmp/deploy/images/edison/u-boot-edison.img $build_dir/toFlash/
-cp --reflink  $build_dir/tmp/deploy/images/edison/u-boot-edison.bin $build_dir/toFlash/
+cp --reflink=auto  $build_dir/tmp/deploy/images/edison/u-boot-edison.img $build_dir/toFlash/
+cp --reflink=auto  $build_dir/tmp/deploy/images/edison/u-boot-edison.bin $build_dir/toFlash/
 
 # Copy u-boot environments files binary
-cp --reflink  -R $build_dir/tmp/deploy/images/edison/u-boot-envs $build_dir/toFlash
+cp --reflink=auto  -R $build_dir/tmp/deploy/images/edison/u-boot-envs $build_dir/toFlash
 
 # Copy IFWI
-cp --reflink  $top_repo_dir/meta-intel-edison/utils/flash/ifwi/edison/*.bin $build_dir/toFlash/
+cp --reflink=auto  $top_repo_dir/meta-intel-edison/utils/flash/ifwi/edison/*.bin $build_dir/toFlash/
 
 # build Ifwi file for using in DFU mode
 # Remove FUP footer (144 bytes) as it's not needed when we directly write to boot partitions
@@ -61,13 +61,13 @@ do
 done
 
 # Copy rootfs
-cp  --reflink $build_dir/tmp/deploy/images/edison/edison-image-edison.rootfs.btrfs $build_dir/toFlash/edison-image-edison.btrfs
+cp  --reflink=auto $build_dir/tmp/deploy/images/edison/edison-image-edison.rootfs.btrfs $build_dir/toFlash/edison-image-edison.btrfs
 
 # Copy flashing script
-cp  --reflink $top_repo_dir/meta-intel-edison/utils/flash/flashall.sh $build_dir/toFlash/
-cp  --reflink $top_repo_dir/meta-intel-edison/utils/flash/filter-dfu-out.js $build_dir/toFlash/
-cp  --reflink $top_repo_dir/meta-intel-edison/utils/flash/FlashEdison.json $build_dir/toFlash/
-cp  --reflink -R $top_repo_dir/meta-intel-edison/utils/flash/helper $build_dir/toFlash/helper
+cp  --reflink=auto $top_repo_dir/meta-intel-edison/utils/flash/flashall.sh $build_dir/toFlash/
+cp  --reflink=auto $top_repo_dir/meta-intel-edison/utils/flash/filter-dfu-out.js $build_dir/toFlash/
+cp  --reflink=auto $top_repo_dir/meta-intel-edison/utils/flash/FlashEdison.json $build_dir/toFlash/
+cp  --reflink=auto -R $top_repo_dir/meta-intel-edison/utils/flash/helper $build_dir/toFlash/helper
 
 # Look for mkimage tool path
 ubootdir=$top_repo_dir/u-boot
